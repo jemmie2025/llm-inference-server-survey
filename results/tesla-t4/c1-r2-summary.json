@@ -1,0 +1,20 @@
+{
+  "attempted": 20,
+  "succeeded": 20,
+  "failed": 0,
+  "wall_s": 14.042837276000228,
+  "success_rate": 1.0,
+  "requests_s": 1.4242136120298712,
+  "output_tokens": 1920,
+  "aggregate_output_tok_s": 136.72450675486763,
+  "first_text_s_p50": 0.015002205499968113,
+  "first_text_s_p95": 0.01831720770014727,
+  "e2e_s_p50": 0.6961303975001556,
+  "e2e_s_p95": 0.7261217565000606,
+  "decode_tok_s_p50": 141.07341105671384,
+  "decode_tok_s_p95": 142.14832661465402,
+  "output_tokens_p50": 96.0,
+  "output_tokens_p95": 96.0,
+  "concurrency": 1,
+  "repeat": 2
+}

@@ -1,0 +1,60 @@
+{
+  "before": {
+    "api": {
+      "models": [
+        {
+          "name": "llama3.2:1b-instruct-q8_0",
+          "model": "llama3.2:1b-instruct-q8_0",
+          "size": 1515632721,
+          "digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "llama",
+            "families": [
+              "llama"
+            ],
+            "parameter_size": "1.2B",
+            "quantization_level": "Q8_0"
+          },
+          "expires_at": "2026-12-09T22:00:02.654218081Z",
+          "size_vram": 1515632721,
+          "context_length": 1024,
+          "runner": "llamacpp"
+        }
+      ]
+    },
+    "cli": "NAME                         ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL               \nllama3.2:1b-instruct-q8_0    baf6a787fdff    1.5 GB    100% GPU     1024       llamacpp    29 minutes from now",
+    "digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+    "gpu": "index, name, uuid, memory.total [MiB], memory.used [MiB], driver_version, utilization.gpu [%]\n0, Tesla T4, GPU-REDACTED, 15360 MiB, 1569 MiB, 580.82.07, 92 %"
+  },
+  "after": {
+    "api": {
+      "models": [
+        {
+          "name": "llama3.2:1b-instruct-q8_0",
+          "model": "llama3.2:1b-instruct-q8_0",
+          "size": 1515632721,
+          "digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "llama",
+            "families": [
+              "llama"
+            ],
+            "parameter_size": "1.2B",
+            "quantization_level": "Q8_0"
+          },
+          "expires_at": "2026-12-09T22:00:17.045340519Z",
+          "size_vram": 1515632721,
+          "context_length": 1024,
+          "runner": "llamacpp"
+        }
+      ]
+    },
+    "cli": "NAME                         ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL               \nllama3.2:1b-instruct-q8_0    baf6a787fdff    1.5 GB    100% GPU     1024       llamacpp    29 minutes from now",
+    "digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+    "gpu": "index, name, uuid, memory.total [MiB], memory.used [MiB], driver_version, utilization.gpu [%]\n0, Tesla T4, GPU-REDACTED, 15360 MiB, 1569 MiB, 580.82.07, 93 %"
+  }
+}

@@ -1,0 +1,10 @@
+time=2026-12-09T21:05:54.753Z level=INFO source=routes.go:2574 msg="Listening on 127.0.0.1:11434 (version 0.40.21)"
+time=2026-12-09T21:05:59.201Z level=INFO source=types.go:32 msg="inference compute" id=0 filter_id=0 library=CUDA compute=7.5 name=CUDA0 description="Tesla T4" libdirs=ollama,cuda_v13 driver=13.0 pci_id=0000:00:04.0 type=discrete total="14.6 GiB" available="14.5 GiB"
+load_tensors: offloaded 17/17 layers to GPU
+load_tensors:        CUDA0 model buffer size =  1252.41 MiB
+llama_kv_cache:      CUDA0 KV buffer size =   128.00 MiB
+sched_reserve:      CUDA0 compute buffer size =    65.01 MiB
+load_tensors: offloaded 17/17 layers to GPU
+load_tensors:        CUDA0 model buffer size =  1252.41 MiB
+llama_kv_cache:      CUDA0 KV buffer size =   128.00 MiB
+sched_reserve:      CUDA0 compute buffer size =    65.01 MiB

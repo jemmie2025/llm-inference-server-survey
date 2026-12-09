@@ -1,0 +1,27 @@
+{
+  "started_utc": "2026-12-09T21:29:22.383700+00:00",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "gpu_before": "index, name, uuid, memory.total [MiB], memory.used [MiB], driver_version, utilization.gpu [%]\n0, Tesla T4, GPU-REDACTED, 15360 MiB, 0 MiB, 580.82.07, 0 %",
+  "server_version": {
+    "version": "0.40.21"
+  },
+  "model": "llama3.2:1b-instruct-q8_0",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 1024,
+    "num_predict": 96
+  },
+  "endpoint": "http://127.0.0.1:11434",
+  "server_parallelism_expected": 4,
+  "concurrency": [
+    1,
+    4
+  ],
+  "repeats": 3,
+  "requests_per_repeat": 20,
+  "warmups_per_repeat": 4,
+  "finished_utc": "2026-12-09T21:30:37.245342+00:00",
+  "gpu_after": "index, name, uuid, memory.total [MiB], memory.used [MiB], driver_version, utilization.gpu [%]\n0, Tesla T4, GPU-REDACTED, 15360 MiB, 1569 MiB, 580.82.07, 83 %"
+}

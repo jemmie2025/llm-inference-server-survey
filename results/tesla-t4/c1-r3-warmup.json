@@ -1,0 +1,90 @@
+[
+  {
+    "ok": true,
+    "prompt": "Describe a warmup topic: files.",
+    "output": "Let's talk about files. A file is a collection of data stored on a computer or other digital device. Think of it like a folder on your computer, but instead of containing documents, it can hold anything from images, videos, and audio files to programs, documents, and even entire websites.\n\nFiles can be created in various ways, such as by copying and pasting data from another program or by using a file editor like Notepad or Word. They can also be edited",
+    "first_text_s": 0.01716049100014061,
+    "e2e_s": 0.7333133550000639,
+    "output_tokens": 96,
+    "decode_tok_s": 134.23025242278615,
+    "server_final": {
+      "model": "llama3.2:1b-instruct-q8_0",
+      "created_at": "2026-12-09T21:30:00.488771189Z",
+      "done": true,
+      "done_reason": "length",
+      "total_duration": 730637693,
+      "load_duration": 1019207,
+      "prompt_eval_count": 33,
+      "prompt_eval_cached_count": 32,
+      "prompt_eval_duration": 6937000,
+      "eval_count": 96,
+      "eval_duration": 715189000
+    }
+  },
+  {
+    "ok": true,
+    "prompt": "Describe a warmup topic: processes.",
+    "output": "Let's dive into the topic of processes.\n\nA process is a series of steps or actions that are performed in a specific order to achieve a particular goal or outcome. It's a fundamental concept in computer science, engineering, and many other fields.\n\nThink of a process like a recipe. Just as a recipe outlines the steps to make a dish, a process outlines the steps to accomplish a specific task or achieve a desired result. Each step in the process is a single action or operation",
+    "first_text_s": 0.031118572000195854,
+    "e2e_s": 0.7371358680002231,
+    "output_tokens": 96,
+    "decode_tok_s": 136.50887094366024,
+    "server_final": {
+      "model": "llama3.2:1b-instruct-q8_0",
+      "created_at": "2026-12-09T21:30:01.22524952Z",
+      "done": true,
+      "done_reason": "length",
+      "total_duration": 734310932,
+      "load_duration": 4613495,
+      "prompt_eval_count": 33,
+      "prompt_eval_cached_count": 32,
+      "prompt_eval_duration": 17058000,
+      "eval_count": 96,
+      "eval_duration": 703251000
+    }
+  },
+  {
+    "ok": true,
+    "prompt": "Describe a warmup topic: sockets.",
+    "output": "Let's dive into the topic of sockets.\n\n**What are Sockets?**\n\nIn computing, a socket is a endpoint for communication between two devices, such as a computer and a server, network, or another device on the same network. It's essentially a connection point that allows data to be exchanged between the two devices.\n\n**Types of Sockets**\n\nThere are several types of sockets, including:\n\n1. **TCP (Transmission Control Protocol) Sockets**: These are the most",
+    "first_text_s": 0.017173197999909462,
+    "e2e_s": 0.7250466249997771,
+    "output_tokens": 96,
+    "decode_tok_s": 135.8699498130373,
+    "server_final": {
+      "model": "llama3.2:1b-instruct-q8_0",
+      "created_at": "2026-12-09T21:30:01.951566661Z",
+      "done": true,
+      "done_reason": "length",
+      "total_duration": 722820661,
+      "load_duration": 981833,
+      "prompt_eval_count": 33,
+      "prompt_eval_cached_count": 32,
+      "prompt_eval_duration": 7413000,
+      "eval_count": 96,
+      "eval_duration": 706558000
+    }
+  },
+  {
+    "ok": true,
+    "prompt": "Describe a warmup topic: threads.",
+    "output": "Let's talk about threads. A thread is a single strand of yarn, string, or fiber used to weave or knit fabric. It's a fundamental concept in textile production and has numerous applications in various industries.\n\nIn a broader sense, threads can also refer to the connections or relationships between people, ideas, or concepts. For example, a thread can represent a common theme or idea that runs through multiple topics or perspectives.\n\nIn a more technical sense, threads can be classified into different",
+    "first_text_s": 0.014251291000164201,
+    "e2e_s": 0.701559300000099,
+    "output_tokens": 96,
+    "decode_tok_s": 139.94515899082046,
+    "server_final": {
+      "model": "llama3.2:1b-instruct-q8_0",
+      "created_at": "2026-12-09T21:30:02.653126041Z",
+      "done": true,
+      "done_reason": "length",
+      "total_duration": 699829729,
+      "load_duration": 985382,
+      "prompt_eval_count": 33,
+      "prompt_eval_cached_count": 32,
+      "prompt_eval_duration": 7342000,
+      "eval_count": 96,
+      "eval_duration": 685983000
+    }
+  }
+]
