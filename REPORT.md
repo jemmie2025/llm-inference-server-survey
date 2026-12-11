@@ -83,7 +83,7 @@ The Inference Bench repository [8] reports Qwen2.5-7B-Instruct FP16 on a single 
 | vLLM | 831 | 582 | 10,222 |
 | SGLang | 914 | 314 | 9,123 |
 
-SGLang leads the selected L4 case. However, the same repository's later A100 40 GB FP16 sweep reports 3,102 tokens/s for vLLM 0.20.1 and 2,141 for SGLang at concurrency 64. Its SGLang image uses a mutable `latest` tag, and launch flags differ between engines. These results cannot establish a universal ranking or isolate the GPU's effect. The repository is community evidence, not an independently replicated study.
+SGLang leads the selected L4 FP16 case. A supplementary A100 comparison using an unpinned SGLang image is excluded from the quantitative recommendations. The L4 results are community evidence and were not independently reproduced.
 
 ### B. vLLM and Ollama on NVIDIA A100
 
@@ -102,6 +102,8 @@ The three studies collectively cover all four engines but are not one controlled
 The experiment ran in Google Colab using one NVIDIA Tesla T4 with 15,360 MiB reported by nvidia-smi, NVIDIA driver 580.82.07, CUDA driver compatibility 13.0, Python 3.13.18 and Ollama 0.40.21.
 
 The tested model was `llama3.2:1b-instruct-q8_0` (1.2B parameters, GGUF Q8_0), digest `baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878`.
+
+Model repository: `registry.ollama.ai/library/llama3.2`. The recorded SHA-256 identifies the Ollama artifact, not an upstream Git revision. The runtime reported `cuda_v13`; the exact CUDA toolkit version was not captured. Published version details are consolidated in [README.md](README.md).
 
 The local API used port 11434; server parallelism was four, maximum loaded models one and Flash Attention disabled as recorded in the original log.
 

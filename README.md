@@ -84,6 +84,39 @@ The diagram represents the executed Ollama benchmark architecture, including GPU
 | Repetitions | 3 per configuration |
 | Measured requests | 120 |
 
+## Version Pinning and Model Identity
+
+### Firsthand Benchmark Environment
+
+| Component | Recorded Configuration |
+|---|---|
+| Ollama | 0.40.21 |
+| Python | 3.13.18 |
+| Model repository | `registry.ollama.ai/library/llama3.2` |
+| Model tag | `1b-instruct-q8_0` |
+| Model SHA-256 | `baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878` |
+| Model format / quantization | GGUF / Q8_0 |
+| GPU | NVIDIA Tesla T4, SM75 |
+| NVIDIA driver | 580.82.07 |
+| CUDA driver compatibility | 13.0 |
+| Ollama CUDA backend | `cuda_v13` |
+
+The SHA-256 identifies the tested Ollama model artifact.
+An upstream model Git commit and exact CUDA toolkit version
+were not captured in the original experiment.
+
+### Published Benchmark Versions
+
+| Source | GPU | Server Versions | Driver | CUDA |
+|---|---|---|---|---|
+| Inference Bench [5][5] | L4 24 GB | vLLM 0.8.5; SGLang 0.4.6 | Not reported | 12.4.1 |
+| Red Hat [6][6] | A100 40 GB | vLLM 0.9.1; Ollama 0.9.2 | 550.144.03 | 12.4 |
+| Comparative preprint [7][7] | A100 80 GB | vLLM 0.6.1; TGI 2.3.0 | Not reported | 12.1 |
+
+These versions identify the cited experiments.
+Only Ollama 0.40.21 was executed firsthand.
+External model revision SHAs are not independently verified.
+
 ## Published GPU Benchmarks
 
 | GPU | Comparison | Published Results |
