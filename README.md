@@ -1,8 +1,12 @@
-# LLM Inference Server Survey
+# LLM Inference Server Survey: Spec-Sheet Comparison Across Four, Benchmarked on Ollama
 
 Comparative evaluation of vLLM, Text Generation Inference (TGI), Ollama and SGLang, covering inference architecture, model compatibility, batching strategies, KV-cache management, quantization and GPU performance.
 
 The evaluation combines official documentation, published NVIDIA L4 and A100 benchmarks, and firsthand Ollama benchmarking on an NVIDIA Tesla T4 GPU.
+
+vLLM, TGI and SGLang are evaluated through official documentation and published benchmarks. Only Ollama is benchmarked firsthand.
+
+SGLang remains research-only due to the hardware and backend validation requirements of the available Tesla T4 GPU (15,360 MiB VRAM, compute capability 7.5). The [official SGLang installation guide](https://github.com/sgl-project/sglang/blob/main/docs/docs/get-started/install.mdx) documents potential FlashInfer-related issues on SM75 devices and recommends alternative backends when necessary. These configurations were not independently tested, so firsthand benchmarking was limited to Ollama.
 
 **Primary deliverable:** [Technical Report](REPORT.md).
 
