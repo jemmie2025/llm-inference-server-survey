@@ -151,20 +151,6 @@ Four metric-calculation unit tests, Python syntax validation and offline verific
 
 ![Benchmark Evidence Validation](evidence/03-benchmark-evidence-validation.png)
 
-## Workload Recommendation Matrix
-
-| Workload | Preferred Candidate | Technical Rationale |
-|---|---|---|
-| Shared GPU API | vLLM | Continuous batching and paged KV management |
-| High-volume batch inference | vLLM / SGLang | Throughput-oriented scheduling |
-| Prefix-heavy RAG | SGLang | RadixAttention and prefix reuse |
-| Structured generation | SGLang | Structured output capabilities |
-| Local development | Ollama | Simplified model management |
-| Small internal AI services | Ollama | Lower operational complexity |
-| Existing HF deployments | TGI | Existing compatibility, subject to maintenance status |
-
-Recommendations are based on documented capabilities and published benchmarks, not independently established four-server performance rankings.
-
 ## Repository Structure
 
 ```text
@@ -223,3 +209,22 @@ Offline validation requires Python and does not require GPU access.
 - [Benchmark Implementation](benchmark.py)
 - [Offline Results Validator](validate_results.py)
 - [Recorded Tesla T4 Benchmark Evidence](results/tesla-t4/)
+
+## Decision-Ready Workload Recommendation Matrix
+
+Throughput targets below are illustrative workload requirements,
+expressed in aggregate output tokens per second. Recommendations
+apply to the stated hardware, model and benchmark conditions.
+Published results are not firsthand measurements.
+
+Select Ollama for the tested small-model T4 workloads, SGLang for the cited L4 FP16 batch workload, and vLLM for the cited A100 high-throughput workload. Retain TGI conditionally for existing deployments because it is in maintenance mode.
+
+The T4 measurements describe a warm, short-prompt workload. All recommendations require validation against the intended prompt distribution, latency requirements and sustained load. Published peak throughput is not a sustained capacity guarantee.
+
+| Workload | Target (tok/s) | GPU | Model / Configuration | Recommended Server | Supporting Evidence |
+|---|---:|---|---|---|---|
+| Local interactive inference | 100 | Tesla T4 | Llama 3.2 1B Q8_0, concurrency 1 | Ollama | 135.87 tok/s measured; P95 end-to-end latency 735.18 ms |
+| Small concurrent AI service | 300 | Tesla T4 | Llama 3.2 1B Q8_0, concurrency 4 | Ollama | 346.74 tok/s measured; P95 end-to-end latency 1,166.61 ms |
+| High-concurrency FP16 batch inference | 850 | L4 24 GB | Qwen2.5-7B-Instruct FP16, concurrency 64 | SGLang | 914 tok/s published [5][5] |
+| Shared high-throughput API | 700 | A100 40 GB | Llama 3.1 8B Instruct, uncompressed | vLLM | 793 tok/s published peak [6][6] |
+| Existing Hugging Face inference service | 1,000 | A100 80 GB | Llama 2 7B FP16 | TGI (existing deployment only) | 4,156 tok/s reported in preprint [7][7]; validate target load and maintenance requirements |
