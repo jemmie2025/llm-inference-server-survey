@@ -2,7 +2,7 @@
 
 Comparative evaluation of vLLM, Text Generation Inference (TGI), Ollama and SGLang, covering inference architecture, model compatibility, batching strategies, KV-cache management, quantization and GPU performance.
 
-The evaluation combines official documentation, published NVIDIA L4 and A100 benchmarks, and firsthand Ollama benchmarking on an NVIDIA Tesla T4 GPU.
+The evaluation combines official documentation, published NVIDIA L4 and A100 benchmarks, and two firsthand Ollama experiments on an NVIDIA Tesla T4 GPU (9 and 11 December 2026).
 
 vLLM, TGI and SGLang are evaluated through official documentation and published benchmarks. Only Ollama is benchmarked firsthand.
 
@@ -82,7 +82,7 @@ The diagram represents the executed Ollama benchmark architecture, including GPU
 | Temperature / seed | 0 / 42 |
 | Client concurrency | 1 and 4 |
 | Repetitions | 3 per configuration |
-| Measured requests | 120 |
+| Measured requests | 120 original; 360 prompt-length extension |
 
 ## Version Pinning and Model Identity
 
@@ -99,11 +99,10 @@ The diagram represents the executed Ollama benchmark architecture, including GPU
 | GPU | NVIDIA Tesla T4, SM75 |
 | NVIDIA driver | 580.82.07 |
 | CUDA driver compatibility | 13.0 |
-| Ollama CUDA backend | `cuda_v13` |
+| Ollama CUDA backend | `cuda_v13` (original run) |
+| CUDA toolkit (`nvcc`) | 13.0, V13.0.88 (11 December run) |
 
-The SHA-256 identifies the tested Ollama model artifact.
-An upstream model Git commit and exact CUDA toolkit version
-were not captured in the original experiment.
+The SHA-256 identifies the tested Ollama artifact, not an upstream Git commit. Both experiments recorded the same model digest, Ollama version, GPU class and driver. The exact CUDA toolkit version was not recorded in the original experiment; `nvcc` V13.0.88 was recorded in the prompt-length extension.
 
 ### Published Benchmark Versions
 
@@ -132,6 +131,8 @@ The studies use different models, runtime versions and workload configurations. 
 
 ## Firsthand GPU Benchmark Results
 
+### Original concurrency experiment
+
 Executed on 9 December 2026 using Ollama and Llama 3.2 1B Instruct on NVIDIA Tesla T4.
 
 | Metric | Concurrency 1 | Concurrency 4 |
@@ -151,7 +152,7 @@ All 120 measured requests completed successfully, generating 11,520 output token
 
 Concurrency four achieved 2.55× the aggregate throughput of concurrency one, with increased request latency and greater prompt-cache reuse.
 
-### GPU Resource Utilization
+### Original GPU Resource Utilization
 
 | Metric | Observed Result |
 |---|---:|
@@ -164,11 +165,38 @@ Concurrency four achieved 2.55× the aggregate throughput of concurrency one, wi
 
 Monitoring statistics include warm-up and idle intervals.
 
+## Prompt-Length Benchmark Extension
+
+Executed on 11 December 2026 with `run_benchmark_suite.py` using the same model artifact, server version and GPU class. Three calibrated synthetic prompt buckets produced 45, 277 and 599 server-reported input tokens per measured request. Each bucket was tested at concurrency one and four, with 20 requests per repetition and three repetitions per configuration. Four warm-up requests per repetition were excluded from measured totals; prompt preflight and initial model loading were also excluded. All 360 measured requests succeeded and generated 34,560 output tokens (96 each).
+
+| Prompt bucket | Input tokens | Concurrency | Output tok/s | First-text P50 / P95 (ms) | End-to-end P50 / P95 (ms) | Cached prompt tokens |
+|---|---:|---:|---:|---:|---:|---:|
+| Short | 45 | 1 | 132.55 | 22.16 / 30.39 | 718.00 / 752.95 | 81.41% |
+| Short | 45 | 4 | 313.34 | 48.85 / 81.77 | 1208.67 / 1303.71 | 97.78% |
+| Medium | 277 | 1 | 115.39 | 31.17 / 73.57 | 830.52 / 863.69 | 71.12% |
+| Medium | 277 | 4 | 263.66 | 63.38 / 93.94 | 1430.65 / 1515.87 | 99.64% |
+| Long | 599 | 1 | 118.01 | 36.67 / 120.40 | 802.39 / 886.90 | 81.64% |
+| Long | 599 | 4 | 281.39 | 76.56 / 121.49 | 1349.07 / 1425.11 | 99.83% |
+
+Each row pools 60 measured requests. Across the three prompt lengths, concurrency four increased aggregate output throughput and request latency. First-text P95 increased with prompt length at both concurrency levels; throughput and end-to-end latency were not monotonic. Cache reuse varied from 71.12% to 99.83%, so the measurements do not isolate the effects of input length or concurrency. The three fixed input lengths characterize this warm synthetic workload, not arbitrary prompt distributions or long-context capacity.
+
+The extension recorded 1,200 GPU samples (mean utilization 83.80%, maximum 94%, maximum sampled VRAM 1,625 MiB). Sampling includes warm-up and idle intervals. The offline validator passed all 18 repetitions and 360 measured requests, including prompt counts, GPU placement, and summary consistency. See [summary](results/tesla-t4-prompt-lengths/suite-summary.json), [environment](results/tesla-t4-prompt-lengths/environment.json) and [raw evidence](results/tesla-t4-prompt-lengths/).
+
+## Reproduce the Prompt-Length Benchmark
+
+On a Linux runtime with an NVIDIA Tesla T4 GPU and Python 3, NVIDIA drivers (`nvidia-smi`) and Ollama 0.40.21 installed, run from the repository root. Port 11434 must be free and the output directory must not already exist. The runner starts its own server, pulls the pinned model tag, checks its artifact digest, checks the prompt lengths, executes warm-up and measured requests, records GPU placement and samples, and validates the results.
+
+```bash
+python3 run_benchmark_suite.py --out results/tesla-t4-prompt-lengths-rerun
+```
+
+The executed environment was Google Colab with a Tesla T4. A separate output directory preserves the committed evidence. Model availability, matching artifact digest and compatible GPU runtime are required; exact timings may vary.
+
 ## Experimental Evidence
 
 ### 1. GPU Inference and CUDA Validation
 
-Original Google Colab runtime output showing NVIDIA Tesla T4 detection, CUDA-backed execution and 100% GPU model placement. Runtime logs confirm that all 17 model layers were offloaded to the GPU, with GPU memory allocated to the llama.cpp inference process.
+Original 9 December Google Colab runtime output showing NVIDIA Tesla T4 detection, CUDA-backed execution and 100% GPU model placement. Runtime logs confirm that all 17 model layers were offloaded to the GPU, with GPU memory allocated to the llama.cpp inference process.
 
 ![GPU Inference and CUDA Validation](evidence/01-gpu-inference-validation.png)
 
@@ -184,6 +212,8 @@ Four metric-calculation unit tests, Python syntax validation and offline verific
 
 ![Benchmark Evidence Validation](evidence/03-benchmark-evidence-validation.png)
 
+The 11 December extension is documented separately in `results/tesla-t4-prompt-lengths/`, including the preflight, raw requests, warm-ups, placement snapshots, per-run summaries, GPU samples and pooled summary. The original screenshots above relate only to the 9 December experiment. The transferred extension archive was verified by SHA-256 before extraction in WSL and all 18 repetitions passed offline validation.
+
 ## Repository Structure
 
 ```text
@@ -193,9 +223,11 @@ Four metric-calculation unit tests, Python syntax validation and offline verific
 ├── benchmark.py
 ├── test_benchmark.py
 ├── validate_results.py
+├── run_benchmark_suite.py
 ├── evidence/
 ├── results/
-│   └── tesla-t4/
+│   ├── tesla-t4/
+│   └── tesla-t4-prompt-lengths/
 └── .gitignore
 ```
 
@@ -203,8 +235,9 @@ Four metric-calculation unit tests, Python syntax validation and offline verific
 
 ```bash
 python3 -m unittest -v test_benchmark.py
-python3 -m py_compile benchmark.py test_benchmark.py validate_results.py
+python3 -m py_compile benchmark.py test_benchmark.py validate_results.py run_benchmark_suite.py
 python3 validate_results.py results/tesla-t4
+python3 run_benchmark_suite.py --out results/tesla-t4-prompt-lengths --validate-only
 ```
 
 Offline validation requires Python and does not require GPU access.
@@ -214,7 +247,8 @@ Offline validation requires Python and does not require GPU access.
 - Only Ollama was benchmarked firsthand.
 - vLLM, TGI and SGLang were evaluated using documentation and published benchmarks.
 - Results are specific to the tested GPU, model, quantization and workload.
-- Different prompt-cache reuse rates prevent attributing the entire throughput improvement exclusively to concurrency.
+- Fixed execution order and different prompt-cache reuse rates confound isolated comparisons of concurrency and prompt length.
+- Three synthetic input lengths (45, 277 and 599 tokens) were tested at a configured 1,024-token context; neither cold-cache performance nor maximum-context capacity was measured.
 - First-text latency is a client-observed proxy for time to first token.
 - Offline validation verifies arithmetic and evidence consistency, not independent hardware provenance.
 - The observed success rate does not establish production-grade reliability.
@@ -241,23 +275,19 @@ Offline validation requires Python and does not require GPU access.
 - [Complete Technical Report](REPORT.md)
 - [Benchmark Implementation](benchmark.py)
 - [Offline Results Validator](validate_results.py)
-- [Recorded Tesla T4 Benchmark Evidence](results/tesla-t4/)
+- [Original Tesla T4 benchmark evidence](results/tesla-t4/)
+- [Prompt-length benchmark runner](run_benchmark_suite.py)
+- [Prompt-length benchmark evidence](results/tesla-t4-prompt-lengths/)
 
 ## Decision-Ready Workload Recommendation Matrix
 
-Throughput targets below are illustrative workload requirements,
-expressed in aggregate output tokens per second. Recommendations
-apply to the stated hardware, model and benchmark conditions.
-Published results are not firsthand measurements.
-
-Select Ollama for the tested small-model T4 workloads, SGLang for the cited L4 FP16 batch workload, and vLLM for the cited A100 high-throughput workload. Retain TGI conditionally for existing deployments because it is in maintenance mode.
-
-The T4 measurements describe a warm, short-prompt workload. All recommendations require validation against the intended prompt distribution, latency requirements and sustained load. Published peak throughput is not a sustained capacity guarantee.
+Targets are illustrative aggregate output tokens per second, not service guarantees or measured requirements. Choose the candidate matching the stated workload and hardware, then validate real prompts, latency and sustained load. The T4 rows use firsthand 11 December results; other rows use published results, not local execution. A target of 300 tok/s was met only by the short-prompt configuration among the extension's three concurrency-four cases.
 
 | Workload | Target (tok/s) | GPU | Model / Configuration | Recommended Server | Supporting Evidence |
 |---|---:|---|---|---|---|
-| Local interactive inference | 100 | Tesla T4 | Llama 3.2 1B Q8_0, concurrency 1 | Ollama | 135.87 tok/s measured; P95 end-to-end latency 735.18 ms |
-| Small concurrent AI service | 300 | Tesla T4 | Llama 3.2 1B Q8_0, concurrency 4 | Ollama | 346.74 tok/s measured; P95 end-to-end latency 1,166.61 ms |
+| Local interactive inference | 100 | Tesla T4 | Llama 3.2 1B Q8_0, 45 input tokens, concurrency 1 | Ollama | 132.55 tok/s; P95 end-to-end 752.95 ms (measured) |
+| Small concurrent short-prompt service | 300 | Tesla T4 | Llama 3.2 1B Q8_0, 45 input tokens, concurrency 4 | Ollama | 313.34 tok/s; P95 end-to-end 1,303.71 ms (measured) |
+| Small concurrent service with longer tested prompts | 250 | Tesla T4 | Llama 3.2 1B Q8_0, 277 or 599 input tokens, concurrency 4 | Ollama | 263.66 and 281.39 tok/s; P95 end-to-end 1,515.87 and 1,425.11 ms (measured) |
 | High-concurrency FP16 batch inference | 850 | L4 24 GB | Qwen2.5-7B-Instruct FP16, concurrency 64 | SGLang | 914 tok/s published [5][5] |
 | Shared high-throughput API | 700 | A100 40 GB | Llama 3.1 8B Instruct, uncompressed | vLLM | 793 tok/s published peak [6][6] |
 | Existing Hugging Face inference service | 1,000 | A100 80 GB | Llama 2 7B FP16 | TGI (existing deployment only) | 4,156 tok/s reported in preprint [7][7]; validate target load and maintenance requirements |

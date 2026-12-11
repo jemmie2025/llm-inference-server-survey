@@ -1,6 +1,7 @@
 # LLM Inference Server Survey: Spec-Sheet Comparison Across Four, Benchmarked on Ollama
 
-**Research and experiment date:** 9 December 2026
+**Original experiment:** 9 December 2026
+**Prompt-length extension:** 11 December 2026
 
 ## 1. Objective and Scope
 
@@ -8,9 +9,9 @@ vLLM, TGI and SGLang are evaluated through official documentation and published 
 
 SGLang remains research-only due to the hardware and backend validation requirements of the available Tesla T4 GPU (15,360 MiB VRAM, compute capability 7.5). The [official SGLang installation guide](https://github.com/sgl-project/sglang/blob/main/docs/docs/get-started/install.mdx) documents potential FlashInfer-related issues on SM75 devices and recommends alternative backends when necessary. These configurations were not independently tested, so firsthand benchmarking was limited to Ollama.
 
-This survey evaluates four open-source LLM serving projects against architecture, model compatibility, batching, attention-cache management, quantization and workload suitability. Evidence consists of official documentation, published GPU measurements and a first-hand Ollama benchmark on an NVIDIA Tesla T4. Published studies and locally measured results are deliberately separated. The experiment establishes performance for one small quantized model and two concurrency settings, not an equivalent four-engine comparison or a production capacity guarantee.
+The survey compares architecture, model support, batching, KV-cache management, quantization and workload suitability. Official documentation and published GPU results are separated from two firsthand Ollama experiments on Tesla T4. Neither experiment establishes a four-engine ranking or production capacity.
 
-The engineering decision is to select an inference runtime that meets the workload's throughput, latency, memory and operational requirements. A high-throughput shared service and a developer's local assistant have different needs. Training, fine-tuning, answer-quality benchmarking and distributed reliability testing are outside scope.
+Runtime selection depends on throughput, latency, memory and operational requirements. Training, fine-tuning, answer quality and distributed reliability are outside scope.
 
 ## 2. Architecture and Serving Fundamentals
 
@@ -38,7 +39,7 @@ SGLang:  HTTP API -> tokenizer and scheduler -> model execution / radix KV reuse
 
 vLLM separates API handling, scheduling and model execution. Its paged KV allocation and continuous batching support variable-length sequences and dynamic request admission. Chunked prefill and automatic prefix caching provide additional scheduling and reuse opportunities [1,2]. These capabilities make it a strong candidate for multi-user GPU endpoints where aggregate output throughput and tail latency matter.
 
-Representative compatible model families include Llama, Qwen, Mistral and Gemma. Reduced-precision paths include AWQ, GPTQ and FP8; exact support depends on accelerator, model and kernel. Tensor parallelism can distribute weights across devices when necessary, but incurs communication overhead. Operators should pin versions and control context limits, scheduled sequence capacity and GPU memory utilization. A supported model family does not guarantee every checkpoint or quantization combination will work.
+Model examples include Llama, Qwen, Mistral and Gemma. AWQ, GPTQ and FP8 support depends on the accelerator, model and kernel. Tensor parallelism distributes weights across GPUs with communication overhead. Pin releases and configure context, concurrency and memory limits.
 
 ### Hugging Face TGI
 
@@ -56,7 +57,7 @@ Its model library includes Llama, Qwen and Gemma, with quantized GGUF variants s
 
 SGLang combines a serving runtime with continuous batching, paged KV management and prefix-aware scheduling. RadixAttention organizes reusable token-prefix state using a radix-tree approach. Chunked prefill and structured generation support workloads with repeated context or constrained outputs [6]. Supported model families include Llama, Qwen and DeepSeek; quantized execution options include AWQ, GPTQ and FP8 on compatible backends.
 
-SGLang is a useful candidate for RAG, multi-turn agents and high-concurrency services. Prefix reuse can reduce repeated prompt computation, but benefit depends on actual cache behavior. Comparing SGLang with vLLM requires matched hardware, model, precision, request distribution and software configuration. Neither architecture alone determines the winner.
+SGLang is a candidate for RAG, agents and high-concurrency services. Comparing it with vLLM requires matched hardware, precision, model, workload and configuration; architecture alone cannot establish a winner.
 
 ## 4. Feature Comparison
 
@@ -70,7 +71,7 @@ SGLang is a useful candidate for RAG, multi-turn agents and high-concurrency ser
 | Operational fit | Shared GPU service | Existing HF infrastructure | Local or low-volume inference | Prefix-heavy or shared GPU service |
 | Lifecycle | Pin compatible releases | Maintenance mode | Verify runner and artifact | Verify backend and release |
 
-Quantization can reduce weight memory and bandwidth requirements. Its performance impact depends on optimized kernels and hardware; lower precision is not universally faster. Quantization formats are not automatically interchangeable, and model quality must be evaluated separately. The table records documented capabilities, not local validation of each feature.
+Quantization can reduce weight memory and bandwidth, but speed depends on kernels and hardware. Formats are not interchangeable, and quality needs separate evaluation. These capabilities are documented, not locally validated.
 
 ## 5. Published GPU Benchmarks
 
@@ -95,45 +96,58 @@ A November 2025 preprint [10] compares vLLM 0.6.1 and TGI 2.3.0 using FP16 Llama
 
 The three studies collectively cover all four engines but are not one controlled experiment. Models, precision, software versions, workloads and metric definitions differ. Their figures should not be combined into a cross-study league table.
 
-## 6. First-Hand Tesla T4 Benchmark
+## 6. Firsthand Tesla T4 Benchmarks
 
-### Environment and Protocol
+### Environment and protocol
 
-The experiment ran in Google Colab using one NVIDIA Tesla T4 with 15,360 MiB reported by nvidia-smi, NVIDIA driver 580.82.07, CUDA driver compatibility 13.0, Python 3.13.18 and Ollama 0.40.21.
+Both Google Colab experiments used a Tesla T4 (15,360 MiB), NVIDIA driver 580.82.07, CUDA driver compatibility 13.0, Python 3.13.18 and Ollama 0.40.21. The model was `llama3.2:1b-instruct-q8_0` (1.2B parameters, GGUF Q8_0), repository `registry.ollama.ai/library/llama3.2`, SHA-256 `baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878`. This digest identifies the Ollama artifact, not an upstream Git commit. The original runtime reported `cuda_v13`; the extension recorded CUDA toolkit 13.0, V13.0.88. The original toolkit and external model revision SHAs remain unverified. Published versions are listed in [README.md](README.md).
 
-The tested model was `llama3.2:1b-instruct-q8_0` (1.2B parameters, GGUF Q8_0), digest `baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878`.
+Both experiments used loopback streaming HTTP, server parallelism four, one loaded model, Flash Attention disabled, context 1,024, output cap 96, temperature zero and seed 42. Client concurrency one and four used 20 synthetic prompts per repetition, repeated three times, with four excluded warm-up requests before each repetition. The original `benchmark.py` and extension `run_benchmark_suite.py` implement closed-loop workloads, not fixed arrival-rate traffic.
 
-Model repository: `registry.ollama.ai/library/llama3.2`. The recorded SHA-256 identifies the Ollama artifact, not an upstream Git revision. The runtime reported `cuda_v13`; the exact CUDA toolkit version was not captured. Published version details are consolidated in [README.md](README.md).
+Aggregate throughput divides generated tokens by summed measured batch durations. First-text latency measures the first nonempty streamed text (TTFT proxy); end-to-end latency measures complete response time. Decode throughput uses server-reported evaluation tokens and duration [11]. Percentiles use linear interpolation.
 
-The local API used port 11434; server parallelism was four, maximum loaded models one and Flash Attention disabled as recorded in the original log.
-
-`benchmark.py` sends streaming HTTP requests using a standard-library thread pool. Twenty synthetic technical prompts repeat at client concurrency one and four, in that order, three repetitions each. The context setting is 1,024 tokens, generation cap 96, temperature zero and seed 42. Four warm-up requests precede each repetition; one additional initial warm-up loads the model. All warm-ups are excluded from measured totals. Requests are closed-loop rather than a fixed external arrival-rate simulation. Actual output tokens, failed requests and timing are preserved.
-
-Aggregate output throughput equals successful generated tokens divided by measured batch wall time. Pooled throughput divides total output tokens by summed repetition durations. First-text latency is elapsed client time to the first nonempty streamed text, a TTFT proxy rather than exact tokenizer-level timing. End-to-end latency measures complete response duration. Decode throughput uses the server-reported token count divided by evaluation duration [11]. P50 and P95 use linear interpolation over successful requests.
-
-### Results and Validation
+### Original experiment (9 December)
 
 | Metric | Concurrency 1 | Concurrency 4 |
 |---|---:|---:|
 | Successful / attempted | 60/60 | 60/60 |
-| Output tokens | 5,760 | 5,760 |
-| Measured wall time (s) | 42.392 | 16.612 |
-| Aggregate output tokens/s | 135.87 | 346.74 |
+| Aggregate output tok/s | 135.87 | 346.74 |
 | Requests/s | 1.415 | 3.612 |
 | First-text P50 / P95 (ms) | 17.15 / 28.36 | 30.71 / 46.67 |
 | End-to-end P50 / P95 (ms) | 703.74 / 735.18 | 1,095.01 / 1,166.61 |
-| Decode throughput P50 (tokens/s) | 140.02 | 90.45 |
-| Cached prompt-token fraction | 81.41% | 97.78% |
+| Decode P50 (tok/s) | 140.02 | 90.45 |
+| Cached prompt fraction | 81.41% | 97.78% |
 
-All 120 measured requests succeeded and produced 11,520 tokens. Across individual repetitions, aggregate throughput ranged from 133.77 to 137.18 tokens/s at concurrency one and 334.61 to 356.38 at concurrency four. The pooled throughput ratio was 2.55x, while median end-to-end latency increased approximately 56%. Per-request decoding became slower. Higher concurrency improved aggregate serving capacity under these conditions, at the cost of responsiveness.
+All 120 measured requests succeeded (11,520 output tokens). Concurrency four yielded 2.55 times aggregate throughput with higher request latency and cache reuse. Thirteen placement snapshots showed 100% GPU placement [12]; logs recorded 17/17 layers offloaded. Across 360 samples, mean GPU utilization was 81.87%, maximum 94%, and maximum sampled VRAM 1,569 MiB. Sampled power exceeded an earlier reported cap; no energy-efficiency conclusion is drawn.
 
-GPU placement was checked initially and before and after each repetition, yielding 13 snapshots with 100% GPU placement and consistent model digest [12]. Server logs confirm 17/17 layers offloaded. Session monitoring collected 360 samples at a configured 200 ms interval, including warm-up and non-measured intervals. Mean utilization was 81.87%, maximum sampled utilization 94%, and maximum sampled memory 1,569 MiB. The sampled power maximum of 88.22 W exceeds an earlier reported 70 W cap; the discrepancy remains unexplained and no energy-efficiency conclusion is drawn.
+### Prompt-length extension (11 December)
 
-Four synthetic metric unit tests passed. `validate_results.py` independently recalculates the six summaries, pooled statistics and cache fractions from recorded request records, and checks the placement and GPU samples. Wall-clock batch durations remain recorded inputs; offline arithmetic checks cannot authenticate hardware provenance or reproduce the original run. Evidence is in `results/tesla-t4/`; identifiers were redacted and selected runtime log lines retained. The unchanged source archive is preserved separately.
+Preflight verified three synthetic prompt buckets; measured inputs were exactly 45, 277 and 599 tokens. Each bucket had six repetitions (three per concurrency), for 18 repetitions and 360/360 successful measured requests, producing 34,560 output tokens. Warm-ups and preflight were excluded.
+
+| Prompt bucket | Input tokens | Concurrency | Output tok/s | First-text P50 / P95 (ms) | End-to-end P50 / P95 (ms) | Cached prompt tokens |
+|---|---:|---:|---:|---:|---:|---:|
+| Short | 45 | 1 | 132.55 | 22.16 / 30.39 | 718.00 / 752.95 | 81.41% |
+| Short | 45 | 4 | 313.34 | 48.85 / 81.77 | 1208.67 / 1303.71 | 97.78% |
+| Medium | 277 | 1 | 115.39 | 31.17 / 73.57 | 830.52 / 863.69 | 71.12% |
+| Medium | 277 | 4 | 263.66 | 63.38 / 93.94 | 1430.65 / 1515.87 | 99.64% |
+| Long | 599 | 1 | 118.01 | 36.67 / 120.40 | 802.39 / 886.90 | 81.64% |
+| Long | 599 | 4 | 281.39 | 76.56 / 121.49 | 1349.07 / 1425.11 | 99.83% |
+
+Each row pools 60 requests. Higher concurrency increased aggregate throughput and request latency across all tested lengths. First-text P95 increased with input length; throughput was not monotonic. Cache reuse varied by bucket and concurrency, confounding isolated comparisons. Across 1,200 samples, mean GPU utilization was 83.80%, maximum 94%, and maximum sampled VRAM 1,625 MiB. Monitoring includes warm-up and idle periods.
+
+### Reproduction and validation
+
+With Ollama 0.40.21, Python 3 and a compatible Tesla T4 runtime, free port 11434 and a new output path, run:
+
+```bash
+python3 run_benchmark_suite.py --out results/tesla-t4-prompt-lengths-rerun
+```
+
+The runner checks the model digest and prompt buckets, executes the suite and validates the evidence. Four metric unit tests passed for the original benchmark. `validate_results.py` checks the original six repetitions; the extension archive passed SHA-256 transfer verification, then the runner's `--validate-only` mode passed all 18 repetitions and 360 measured requests in WSL. Evidence: [original](results/tesla-t4/), [extension](results/tesla-t4-prompt-lengths/).
 
 ### Limitations
 
-The concurrency-four test reused 2,640 of 2,700 prompt tokens versus 2,198 of 2,700 at concurrency one. Fixed execution order and different cache reuse confound a pure concurrency comparison. Results describe the observed warm workload, not uncached inference. Only one small model, one GPU and 60 measured requests per concurrency were evaluated. The short loopback workload excludes external network delays and sustained production traffic; tail estimates have limited statistical coverage. The experiment measures successful text generation, not answer accuracy, long-context performance or availability guarantees. No first-hand measurements were collected for vLLM, TGI or SGLang.
+Fixed execution order, repeated prompts and unequal cache reuse limit causal conclusions. These are warm synthetic workloads at three fixed input lengths, not cold-cache, maximum-context or sustained-load tests. Only one model and GPU class were tested. Client loopback excludes external network latency. Offline checks verify recorded arithmetic and consistency, not independent hardware provenance. Successful requests do not establish answer accuracy or production reliability. vLLM, TGI and SGLang were not run firsthand.
 
 ## 7. Workload Recommendation Matrix
 
@@ -146,7 +160,7 @@ The concurrency-four test reused 2,640 of 2,700 prompt tokens versus 2,198 of 2,
 | Local development / small internal service | Ollama | vLLM | Placement, responsiveness and resource budget |
 | Existing TGI deployment | TGI conditionally | vLLM or SGLang | Compatibility, maintenance and migration readiness |
 
-Start with vLLM for a new shared GPU API, evaluate SGLang where repeated context or structured generation matters, and use Ollama for convenient local serving. Retain TGI conditionally for supported existing workloads. These are workload-specific engineering candidates, not experimentally established universal winners. The T4 experiment demonstrates why throughput and latency must be evaluated together when selecting concurrency.
+Start with vLLM for a new shared GPU API, evaluate SGLang where repeated context or structured generation matters, and use Ollama for convenient local serving. Retain TGI conditionally for supported existing workloads. These are workload-specific engineering candidates, not experimentally established universal winners. The T4 experiments show a throughput–latency trade-off; the 300 tok/s illustrative target is supported for 45-token inputs at concurrency four, not the two longer tested inputs. See [README.md](README.md#decision-ready-workload-recommendation-matrix) for hardware-specific throughput targets.
 
 ## References
 
