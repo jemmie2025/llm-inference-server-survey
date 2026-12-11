@@ -1,0 +1,434 @@
+[
+  {
+    "bucket": "short",
+    "kind": "measured",
+    "topic": "DNS resolution",
+    "prompt_tokens": 45
+  },
+  {
+    "bucket": "short",
+    "kind": "measured",
+    "topic": "TCP handshake",
+    "prompt_tokens": 45
+  },
+  {
+    "bucket": "short",
+    "kind": "measured",
+    "topic": "HTTP caching",
+    "prompt_tokens": 45
+  },
+  {
+    "bucket": "short",
+    "kind": "measured",
+    "topic": "Linux permissions",
+    "prompt_tokens": 45
+  },
+  {
+    "bucket": "short",
+    "kind": "measured",
+    "topic": "container isolation",
+    "prompt_tokens": 45
+  },
+  {
+    "bucket": "short",
+    "kind": "measured",
+    "topic": "readiness probes",
+    "prompt_tokens": 45
+  },
+  {
+    "bucket": "short",
+    "kind": "measured",
+    "topic": "rolling updates",
+    "prompt_tokens": 45
+  },
+  {
+    "bucket": "short",
+    "kind": "measured",
+    "topic": "TLS certificates",
+    "prompt_tokens": 45
+  },
+  {
+    "bucket": "short",
+    "kind": "measured",
+    "topic": "database indexes",
+    "prompt_tokens": 45
+  },
+  {
+    "bucket": "short",
+    "kind": "measured",
+    "topic": "message queues",
+    "prompt_tokens": 45
+  },
+  {
+    "bucket": "short",
+    "kind": "measured",
+    "topic": "load balancing",
+    "prompt_tokens": 45
+  },
+  {
+    "bucket": "short",
+    "kind": "measured",
+    "topic": "rate limiting",
+    "prompt_tokens": 45
+  },
+  {
+    "bucket": "short",
+    "kind": "measured",
+    "topic": "log rotation",
+    "prompt_tokens": 45
+  },
+  {
+    "bucket": "short",
+    "kind": "measured",
+    "topic": "backup restoration",
+    "prompt_tokens": 45
+  },
+  {
+    "bucket": "short",
+    "kind": "measured",
+    "topic": "virtual memory",
+    "prompt_tokens": 45
+  },
+  {
+    "bucket": "short",
+    "kind": "measured",
+    "topic": "network routing",
+    "prompt_tokens": 45
+  },
+  {
+    "bucket": "short",
+    "kind": "measured",
+    "topic": "secret rotation",
+    "prompt_tokens": 45
+  },
+  {
+    "bucket": "short",
+    "kind": "measured",
+    "topic": "CI pipelines",
+    "prompt_tokens": 45
+  },
+  {
+    "bucket": "short",
+    "kind": "measured",
+    "topic": "object storage",
+    "prompt_tokens": 45
+  },
+  {
+    "bucket": "short",
+    "kind": "measured",
+    "topic": "health checks",
+    "prompt_tokens": 45
+  },
+  {
+    "bucket": "short",
+    "kind": "warmup",
+    "topic": "files",
+    "prompt_tokens": 33
+  },
+  {
+    "bucket": "short",
+    "kind": "warmup",
+    "topic": "processes",
+    "prompt_tokens": 33
+  },
+  {
+    "bucket": "short",
+    "kind": "warmup",
+    "topic": "sockets",
+    "prompt_tokens": 33
+  },
+  {
+    "bucket": "short",
+    "kind": "warmup",
+    "topic": "threads",
+    "prompt_tokens": 33
+  },
+  {
+    "bucket": "medium",
+    "kind": "measured",
+    "topic": "DNS resolution",
+    "prompt_tokens": 277
+  },
+  {
+    "bucket": "medium",
+    "kind": "measured",
+    "topic": "TCP handshake",
+    "prompt_tokens": 277
+  },
+  {
+    "bucket": "medium",
+    "kind": "measured",
+    "topic": "HTTP caching",
+    "prompt_tokens": 277
+  },
+  {
+    "bucket": "medium",
+    "kind": "measured",
+    "topic": "Linux permissions",
+    "prompt_tokens": 277
+  },
+  {
+    "bucket": "medium",
+    "kind": "measured",
+    "topic": "container isolation",
+    "prompt_tokens": 277
+  },
+  {
+    "bucket": "medium",
+    "kind": "measured",
+    "topic": "readiness probes",
+    "prompt_tokens": 277
+  },
+  {
+    "bucket": "medium",
+    "kind": "measured",
+    "topic": "rolling updates",
+    "prompt_tokens": 277
+  },
+  {
+    "bucket": "medium",
+    "kind": "measured",
+    "topic": "TLS certificates",
+    "prompt_tokens": 277
+  },
+  {
+    "bucket": "medium",
+    "kind": "measured",
+    "topic": "database indexes",
+    "prompt_tokens": 277
+  },
+  {
+    "bucket": "medium",
+    "kind": "measured",
+    "topic": "message queues",
+    "prompt_tokens": 277
+  },
+  {
+    "bucket": "medium",
+    "kind": "measured",
+    "topic": "load balancing",
+    "prompt_tokens": 277
+  },
+  {
+    "bucket": "medium",
+    "kind": "measured",
+    "topic": "rate limiting",
+    "prompt_tokens": 277
+  },
+  {
+    "bucket": "medium",
+    "kind": "measured",
+    "topic": "log rotation",
+    "prompt_tokens": 277
+  },
+  {
+    "bucket": "medium",
+    "kind": "measured",
+    "topic": "backup restoration",
+    "prompt_tokens": 277
+  },
+  {
+    "bucket": "medium",
+    "kind": "measured",
+    "topic": "virtual memory",
+    "prompt_tokens": 277
+  },
+  {
+    "bucket": "medium",
+    "kind": "measured",
+    "topic": "network routing",
+    "prompt_tokens": 277
+  },
+  {
+    "bucket": "medium",
+    "kind": "measured",
+    "topic": "secret rotation",
+    "prompt_tokens": 277
+  },
+  {
+    "bucket": "medium",
+    "kind": "measured",
+    "topic": "CI pipelines",
+    "prompt_tokens": 277
+  },
+  {
+    "bucket": "medium",
+    "kind": "measured",
+    "topic": "object storage",
+    "prompt_tokens": 277
+  },
+  {
+    "bucket": "medium",
+    "kind": "measured",
+    "topic": "health checks",
+    "prompt_tokens": 277
+  },
+  {
+    "bucket": "medium",
+    "kind": "warmup",
+    "topic": "files",
+    "prompt_tokens": 255
+  },
+  {
+    "bucket": "medium",
+    "kind": "warmup",
+    "topic": "processes",
+    "prompt_tokens": 255
+  },
+  {
+    "bucket": "medium",
+    "kind": "warmup",
+    "topic": "sockets",
+    "prompt_tokens": 255
+  },
+  {
+    "bucket": "medium",
+    "kind": "warmup",
+    "topic": "threads",
+    "prompt_tokens": 255
+  },
+  {
+    "bucket": "long",
+    "kind": "measured",
+    "topic": "DNS resolution",
+    "prompt_tokens": 599
+  },
+  {
+    "bucket": "long",
+    "kind": "measured",
+    "topic": "TCP handshake",
+    "prompt_tokens": 599
+  },
+  {
+    "bucket": "long",
+    "kind": "measured",
+    "topic": "HTTP caching",
+    "prompt_tokens": 599
+  },
+  {
+    "bucket": "long",
+    "kind": "measured",
+    "topic": "Linux permissions",
+    "prompt_tokens": 599
+  },
+  {
+    "bucket": "long",
+    "kind": "measured",
+    "topic": "container isolation",
+    "prompt_tokens": 599
+  },
+  {
+    "bucket": "long",
+    "kind": "measured",
+    "topic": "readiness probes",
+    "prompt_tokens": 599
+  },
+  {
+    "bucket": "long",
+    "kind": "measured",
+    "topic": "rolling updates",
+    "prompt_tokens": 599
+  },
+  {
+    "bucket": "long",
+    "kind": "measured",
+    "topic": "TLS certificates",
+    "prompt_tokens": 599
+  },
+  {
+    "bucket": "long",
+    "kind": "measured",
+    "topic": "database indexes",
+    "prompt_tokens": 599
+  },
+  {
+    "bucket": "long",
+    "kind": "measured",
+    "topic": "message queues",
+    "prompt_tokens": 599
+  },
+  {
+    "bucket": "long",
+    "kind": "measured",
+    "topic": "load balancing",
+    "prompt_tokens": 599
+  },
+  {
+    "bucket": "long",
+    "kind": "measured",
+    "topic": "rate limiting",
+    "prompt_tokens": 599
+  },
+  {
+    "bucket": "long",
+    "kind": "measured",
+    "topic": "log rotation",
+    "prompt_tokens": 599
+  },
+  {
+    "bucket": "long",
+    "kind": "measured",
+    "topic": "backup restoration",
+    "prompt_tokens": 599
+  },
+  {
+    "bucket": "long",
+    "kind": "measured",
+    "topic": "virtual memory",
+    "prompt_tokens": 599
+  },
+  {
+    "bucket": "long",
+    "kind": "measured",
+    "topic": "network routing",
+    "prompt_tokens": 599
+  },
+  {
+    "bucket": "long",
+    "kind": "measured",
+    "topic": "secret rotation",
+    "prompt_tokens": 599
+  },
+  {
+    "bucket": "long",
+    "kind": "measured",
+    "topic": "CI pipelines",
+    "prompt_tokens": 599
+  },
+  {
+    "bucket": "long",
+    "kind": "measured",
+    "topic": "object storage",
+    "prompt_tokens": 599
+  },
+  {
+    "bucket": "long",
+    "kind": "measured",
+    "topic": "health checks",
+    "prompt_tokens": 599
+  },
+  {
+    "bucket": "long",
+    "kind": "warmup",
+    "topic": "files",
+    "prompt_tokens": 563
+  },
+  {
+    "bucket": "long",
+    "kind": "warmup",
+    "topic": "processes",
+    "prompt_tokens": 563
+  },
+  {
+    "bucket": "long",
+    "kind": "warmup",
+    "topic": "sockets",
+    "prompt_tokens": 563
+  },
+  {
+    "bucket": "long",
+    "kind": "warmup",
+    "topic": "threads",
+    "prompt_tokens": 563
+  }
+]

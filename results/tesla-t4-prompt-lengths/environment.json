@@ -1,0 +1,47 @@
+{
+  "ollama_version": "0.40.21",
+  "model": "llama3.2:1b-instruct-q8_0",
+  "model_digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+  "model_repository": "registry.ollama.ai/library/llama3.2",
+  "gpu": "Tesla T4, 15360, 580.82.07",
+  "driver_version": "580.82.07",
+  "original_driver_version": "580.82.07",
+  "nvidia_smi": "Fri Dec 11 17:33:55 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n| N/A   41C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+",
+  "cuda_toolkit": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Aug_20_01:58:59_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.88\nBuild cuda_13.0.r13.0/compiler.36424714_0",
+  "python": "3.13.18",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 1024,
+    "num_predict": 96
+  },
+  "server_settings": {
+    "OLLAMA_HOST": "127.0.0.1:11434",
+    "OLLAMA_NUM_PARALLEL": "4",
+    "OLLAMA_MAX_LOADED_MODELS": "1",
+    "OLLAMA_FLASH_ATTENTION": "false"
+  },
+  "prompt_buckets": {
+    "short": [
+      1,
+      128,
+      0
+    ],
+    "medium": [
+      129,
+      512,
+      10
+    ],
+    "long": [
+      513,
+      896,
+      24
+    ]
+  },
+  "concurrency": [
+    1,
+    4
+  ],
+  "repetitions": 3,
+  "requests_per_repeat": 20
+}
